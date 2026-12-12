@@ -6,8 +6,8 @@
 
 <!-- nixpkgs-badges:start -->
 
-[![NixOS commits behind stable](https://img.shields.io/github/commits-since/nixos/nixpkgs/64ac961a07ffd23b52f06ae9f6e6fc84dad7906e/nixos-26.05?label=NixOS%20commits%20behind%20stable)](https://github.com/nixos/nixpkgs/compare/64ac961a07ffd23b52f06ae9f6e6fc84dad7906e...nixos-26.05)
-[![NixOS commits behind unstable](https://img.shields.io/github/commits-since/nixos/nixpkgs/81ce944571ce54811f95ae031521b98b3cb281b7/nixos-unstable-small?label=NixOS%20commits%20behind%20unstable)](https://github.com/nixos/nixpkgs/compare/81ce944571ce54811f95ae031521b98b3cb281b7...nixos-unstable-small)
+[![NixOS commits behind stable](https://img.shields.io/github/commits-since/nixos/nixpkgs/1a679097240bd2402722c2ee3340320ee9b770c5/nixos-26.05?label=NixOS%20commits%20behind%20stable)](https://github.com/nixos/nixpkgs/compare/1a679097240bd2402722c2ee3340320ee9b770c5...nixos-26.05)
+[![NixOS commits behind unstable](https://img.shields.io/github/commits-since/nixos/nixpkgs/bee1171e669dc9ecb2062239e16aff353f08a928/nixos-unstable-small?label=NixOS%20commits%20behind%20unstable)](https://github.com/nixos/nixpkgs/compare/bee1171e669dc9ecb2062239e16aff353f08a928...nixos-unstable-small)
 
 <!-- nixpkgs-badges:end -->
 
