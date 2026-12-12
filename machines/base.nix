@@ -131,6 +131,9 @@ in
     # keep-sorted end
   ];
 
+  # Support restic mount and rclone mount.
+  programs.fuse.enable = true;
+
   # Enable system-level zsh for login shell support
   programs.zsh.enable = true;
 

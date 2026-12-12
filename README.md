@@ -1,4 +1,4 @@
-![NixOS update](https://img.shields.io/github/last-commit/NixOS/nixpkgs/nixos-26.05?label=NixOS%20update)
+![NixOS update](https://img.shields.io/github/last-commit/NixOS/nixpkgs/nixos-26.11?label=NixOS%20update)
 ![last lock](https://img.shields.io/github/last-commit/dbast/nix-config/main?path=flake.lock&label=flake.lock%20update)
 [![Check](https://img.shields.io/github/actions/workflow/status/dbast/nix-config/check.yml?branch=main&label=Check)](https://github.com/dbast/nix-config/actions/workflows/check.yml)
 [![QNAS](https://img.shields.io/github/actions/workflow/status/dbast/nix-config/qnas.yml?branch=main&label=QNAS)](https://github.com/dbast/nix-config/actions/workflows/qnas.yml)
@@ -6,8 +6,7 @@
 
 <!-- nixpkgs-badges:start -->
 
-[![NixOS commits behind stable](https://img.shields.io/github/commits-since/nixos/nixpkgs/64ac961a07ffd23b52f06ae9f6e6fc84dad7906e/nixos-26.05?label=NixOS%20commits%20behind%20stable)](https://github.com/nixos/nixpkgs/compare/64ac961a07ffd23b52f06ae9f6e6fc84dad7906e...nixos-26.05)
-[![NixOS commits behind unstable](https://img.shields.io/github/commits-since/nixos/nixpkgs/81ce944571ce54811f95ae031521b98b3cb281b7/nixos-unstable-small?label=NixOS%20commits%20behind%20unstable)](https://github.com/nixos/nixpkgs/compare/81ce944571ce54811f95ae031521b98b3cb281b7...nixos-unstable-small)
+[![NixOS commits behind stable](https://img.shields.io/github/commits-since/nixos/nixpkgs/dd3cfcafd3168dacca0c76edcb40f60247041ade/nixos-26.11?label=NixOS%20commits%20behind%20stable)](https://github.com/nixos/nixpkgs/compare/dd3cfcafd3168dacca0c76edcb40f60247041ade...nixos-26.11)
 
 <!-- nixpkgs-badges:end -->
 

@@ -27,8 +27,8 @@
     enableZshIntegration = true;
     # Use fd for fast traversal
     defaultCommand = "fd --hidden --follow --exclude .git .";
-    fileWidgetCommand = "fd --type f --hidden --follow --exclude .git .";
-    changeDirWidgetCommand = "fd --type d --hidden --follow --exclude .git .";
+    fileWidget.command = "fd --type f --hidden --follow --exclude .git .";
+    changeDirWidget.command = "fd --type d --hidden --follow --exclude .git .";
     # Core display / preview behavior
     defaultOptions = [
       "--layout=reverse"

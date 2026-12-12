@@ -3,11 +3,10 @@
 
   inputs = {
     flake-parts.url = "github:hercules-ci/flake-parts";
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
-    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable-small";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     treefmt-nix.url = "github:numtide/treefmt-nix";
     treefmt-nix.inputs.nixpkgs.follows = "nixpkgs";
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     nixos-monitoring-lite.url = "github:dbast/nixos-monitoring-lite";
     nixos-monitoring-lite.inputs.nixpkgs.follows = "nixpkgs";
@@ -42,23 +41,19 @@
       perSystem =
         { pkgs, system, ... }:
         let
-          qnasTest = import ./tests/qnas-integration-test.nix {
-            inherit inputs system;
-          };
-          rnasTest = import ./tests/rnas-integration-test.nix {
-            inherit inputs system;
-          };
+          qnasTest = pkgs.testers.runNixOSTest (import ./tests/qnas-integration-test.nix { inherit inputs; });
+          rnasTest = pkgs.testers.runNixOSTest (import ./tests/rnas-integration-test.nix { inherit inputs; });
         in
         {
           treefmt = import ./treefmt.nix;
 
           packages = {
-            dix = inputs.nixpkgs-unstable.legacyPackages.${system}.dix;
-            sbomnix = inputs.nixpkgs-unstable.legacyPackages.${system}.sbomnix;
+            inherit (pkgs) dix sbomnix;
           }
           // (
             if pkgs.stdenv.hostPlatform.isLinux then
               {
+                inherit (disko.packages.${system}) disko;
                 qnas-test = qnasTest;
                 qnas-test-driver = qnasTest.driver;
                 rnas-test = rnasTest;
@@ -69,7 +64,6 @@
         };
 
       flake.nixosConfigurations.qnas = nixpkgs.lib.nixosSystem {
-        system = "aarch64-linux";
         specialArgs = { inherit inputs; };
         modules = [
           disko.nixosModules.disko
@@ -85,7 +79,6 @@
       };
 
       flake.nixosConfigurations.rnas = nixpkgs.lib.nixosSystem {
-        system = "aarch64-linux";
         specialArgs = { inherit inputs; };
         modules = [
           disko.nixosModules.disko
