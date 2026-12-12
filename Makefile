@@ -1,5 +1,5 @@
-#!/usr/bin/env nix-shell
-#!nix-shell -i make -p gnumake bash
+#!/usr/bin/env nix
+#! nix shell --extra-experimental-features ``nix-command flakes`` --inputs-from . nixpkgs#gnumake nixpkgs#bash --command make -f
 
 SHELL := /usr/bin/env bash -o pipefail -o errexit
 .DEFAULT_GOAL := help
@@ -37,7 +37,7 @@ update: ## Update flake inputs
 
 qnas-disko: ## Destroy, format, and mount QNAS disks
 	test -b "$(QNAS_MAIN_DISK)"
-	nix-shell -p disko --run 'sudo "$$(command -v disko)" --argstr mainDevice "$(QNAS_MAIN_DISK)" --mode destroy,format,mount ./disko/qnas.nix'
+	sudo nix --extra-experimental-features "nix-command flakes" run .#disko -- --argstr mainDevice "$(QNAS_MAIN_DISK)" --mode destroy,format,mount ./disko/qnas.nix
 
 qnas-install: ## Install NixOS on QNAS
 	sudo nixos-install --option extra-experimental-features "nix-command flakes" --flake .#qnas
@@ -47,7 +47,7 @@ qnas-switch: ## Apply QNAS configuration
 
 rnas-disko: ## Destroy, format, and mount RNAS disk
 	test -b "$(RNAS_MAIN_DISK)"
-	nix-shell -p disko --run 'sudo "$$(command -v disko)" --argstr mainDevice "$(RNAS_MAIN_DISK)" --mode destroy,format,mount ./disko/rnas.nix'
+	sudo nix --extra-experimental-features "nix-command flakes" run .#disko -- --argstr mainDevice "$(RNAS_MAIN_DISK)" --mode destroy,format,mount ./disko/rnas.nix
 
 rnas-install: ## Install NixOS on RNAS
 	sudo nixos-install --option extra-experimental-features "nix-command flakes" --flake .#rnas

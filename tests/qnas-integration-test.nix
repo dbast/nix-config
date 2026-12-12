@@ -1,7 +1,9 @@
-{ inputs, system }:
-
-(import "${inputs.nixpkgs}/nixos/lib/testing-python.nix" { inherit system; }).runTest {
+{ inputs }:
+{
   name = "qnas-integration-test";
+
+  # Keep the nixpkgs configuration from the imported host modules.
+  node.pkgsReadOnly = false;
 
   node.specialArgs = { inherit inputs; };
 

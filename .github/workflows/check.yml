@@ -87,12 +87,14 @@ jobs:
             };
             const [lockContent, readme] = await Promise.all([read('flake.lock'), read('README.md')]);
             const lock = JSON.parse(lockContent);
-            const badgeLines = [
-              ['nixpkgs', 'stable'],
-              ['nixpkgs-unstable', 'unstable'],
-            ].map(([input, channel]) => {
-              const { locked, original } = lock.nodes[lock.nodes[lock.root].inputs[input]];
-              if (locked.type !== 'github' || !locked.owner || !locked.repo || !locked.rev || !original.ref) {
+            const inputs = lock.nodes[lock.root].inputs;
+            const badgeInputs = [['nixpkgs', 'stable']];
+            if (Object.hasOwn(inputs, 'nixpkgs-unstable')) {
+              badgeInputs.push(['nixpkgs-unstable', 'unstable']);
+            }
+            const badgeLines = badgeInputs.map(([input, channel]) => {
+              const { locked, original } = lock.nodes[inputs[input]] ?? {};
+              if (locked?.type !== 'github' || !locked.owner || !locked.repo || !locked.rev || !original?.ref) {
                 throw new Error(`Expected a GitHub ${input} input with a locked revision and tracked ref`);
               }
               const source = [locked.owner, locked.repo].map(encodeURIComponent).join('/');
