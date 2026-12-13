@@ -195,6 +195,13 @@
     # Manage folders and devices through the Web UI.
     overrideDevices = false;
     overrideFolders = false;
+    # LAN-only: no internet exposure.
+    settings.options = {
+      natEnabled = false; # no UPnP/NAT-PMP port mapping
+      globalAnnounceEnabled = false; # no global discovery servers
+      relaysEnabled = false; # no relay servers
+      localAnnounceEnabled = true; # keep LAN broadcast discovery
+    };
   };
 
   services.tor = {
