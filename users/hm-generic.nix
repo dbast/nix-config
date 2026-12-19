@@ -46,7 +46,7 @@
     extraOptions = [
       "--color-scale=all"
       "--header"
-      "--hyperlink"
+      "--hyperlink=auto"
     ];
   };
 

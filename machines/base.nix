@@ -100,6 +100,7 @@ in
     iperf
     less
     lf
+    libarchive
     lvm2
     mdadm
     nettools
