@@ -6,7 +6,7 @@
 
 <!-- nixpkgs-badges:start -->
 
-[![NixOS commits behind stable](https://img.shields.io/github/commits-since/nixos/nixpkgs/1a164748c5d5451df848db85587cb879247d700a/nixos-26.11?label=NixOS%20commits%20behind%20stable)](https://github.com/nixos/nixpkgs/compare/1a164748c5d5451df848db85587cb879247d700a...nixos-26.11)
+[![NixOS commits behind stable](https://img.shields.io/github/commits-since/nixos/nixpkgs/278fc0985ac9e8660f513971a9192699f0b63dd1/nixos-26.11?label=NixOS%20commits%20behind%20stable)](https://github.com/nixos/nixpkgs/compare/278fc0985ac9e8660f513971a9192699f0b63dd1...nixos-26.11)
 
 <!-- nixpkgs-badges:end -->
 
