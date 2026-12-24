@@ -33,6 +33,12 @@
       };
       systemd.timers.monitoring-lite-canary.wantedBy = lib.mkForce [ ];
 
+      # No eMMC or QNAP device-tree model in the test VM: qnap-flash
+      # --verify-only would always fail the canary. Stub the context.
+      services.monitoringLite.canary.extraContext.u-boot-verify = lib.mkForce {
+        script = "echo u-boot-verify-stubbed-in-test";
+      };
+
       virtualisation.memorySize = 2048;
       virtualisation.diskSize = 8192;
     };
@@ -61,6 +67,7 @@
         machine.succeed("test -s /run/secrets/healthchecks-canary-url")
         machine.wait_until_succeeds("journalctl -u tor.service | grep -q 'Bootstrapped 100%'")
         machine.succeed("systemctl start monitoring-lite-canary.service")
+        machine.succeed("journalctl -u monitoring-lite-canary --no-pager")
     elif os.environ.get("REQUIRE_SOPS_E2E"):
         raise RuntimeError("SOPS_AGE_KEY_FILE is required for the canary E2E test")
   '';

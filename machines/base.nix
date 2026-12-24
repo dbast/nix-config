@@ -7,6 +7,7 @@
 
 let
   username = "qop";
+  qnap-bootloader = inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.qnap-bootloader;
 in
 {
   # Store the flake's narHash in /etc so the exact configuration source
@@ -17,6 +18,24 @@ in
   services.monitoringLite.canary.extraContext.flake-narHash = {
     runtimeInputs = [ pkgs.coreutils ];
     script = "cat /etc/flake-narHash";
+  };
+
+  # Compare the on-eMMC U-Boot against the qnap-bootloader bundle (no write).
+  # Any non-zero exit marks the canary failed: 2 = checksum mismatch,
+  # 3 = flashed but reboot pending, 4 = both differ. The canary reboot check
+  # only covers kernel/initrd, so exit 3 must not be tolerated here.
+  # The output also reports the device and running/bundle U-Boot versions.
+  services.monitoringLite.canary.extraContext.u-boot-verify = {
+    runtimeInputs = [
+      pkgs.coreutils
+      qnap-bootloader
+    ];
+    script = ''
+      rc=0
+      output="$(qnap-flash --verify-only 2>&1)" || rc=$?
+      printf '%s\n' "$output"
+      [ "$rc" -eq 0 ]
+    '';
   };
 
   networking.networkmanager.enable = false;
@@ -111,6 +130,7 @@ in
     pciutils
     powertop
     procps
+    qnap-bootloader # local: pkgs/qnap-bootloader
     rclone
     restic
     ripgrep

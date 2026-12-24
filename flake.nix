@@ -54,6 +54,7 @@
             if pkgs.stdenv.hostPlatform.isLinux then
               {
                 inherit (disko.packages.${system}) disko;
+                qnap-bootloader = pkgs.callPackage ./pkgs/qnap-bootloader/package.nix { };
                 qnas-test = qnasTest;
                 qnas-test-driver = qnasTest.driver;
                 rnas-test = rnasTest;
