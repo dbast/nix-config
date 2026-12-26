@@ -44,12 +44,6 @@
         "/"
         "/lake"
       ];
-      extraContext.u-boot-version = {
-        runtimeInputs = [ pkgs.coreutils ];
-        script = ''
-          tr -d '\0' < /proc/device-tree/chosen/u-boot,version
-        '';
-      };
       extraContext.restic-internal = {
         runtimeInputs = [
           pkgs.systemd
