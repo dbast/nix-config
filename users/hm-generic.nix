@@ -73,10 +73,7 @@
     (pkgs.buildFHSEnv {
       name = "fhs-shell";
       runScript = "bash";
-      targetPkgs =
-        _: with pkgs; [
-          openssl
-        ];
+      targetPkgs = _: [ pkgs.openssl ];
     })
   ];
 
