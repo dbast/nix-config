@@ -34,7 +34,7 @@ in
       rc=0
       output="$(qnap-flash --verify-only 2>&1)" || rc=$?
       printf '%s\n' "$output"
-      [ "$rc" -eq 0 ]
+      exit "$rc"
     '';
   };
 
