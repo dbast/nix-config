@@ -22,7 +22,7 @@
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "qnap-bootloader";
   # renovate: datasource=github-releases depName=dbast/qnap-ts-433-bootloader-builder
-  version = "26.12.2";
+  version = "26.12.3";
 
   src = fetchzip {
     url = "https://github.com/dbast/qnap-ts-433-bootloader-builder/releases/download/${finalAttrs.version}/qnap-ts233-ts433-bootloader-${finalAttrs.version}.zip";
