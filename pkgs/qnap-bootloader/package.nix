@@ -9,8 +9,11 @@
   findutils,
   gawk,
   gnused,
+  kexec-tools,
   libarchive,
   openssh,
+  python3,
+  systemd,
   util-linux,
 }:
 
@@ -19,14 +22,17 @@
 # Provides:
 #   qnap-flash            - update U-Boot on the NAS eMMC (run on the NAS, as root)
 #   qnap-populate-recover - install the Grml recovery payload on a "recover" partition
+#   kexec-boot            - boot an extlinux.conf entry via kexec
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "qnap-bootloader";
   # renovate: datasource=github-releases depName=dbast/qnap-ts-433-bootloader-builder
   version = "26.12.3";
 
   src = fetchzip {
+    # A version bump must not reuse the previous release's cached source.
+    name = "${finalAttrs.pname}-${finalAttrs.version}-source";
     url = "https://github.com/dbast/qnap-ts-433-bootloader-builder/releases/download/${finalAttrs.version}/qnap-ts233-ts433-bootloader-${finalAttrs.version}.zip";
-    hash = "sha256-qckddyEnxjvQ/THVBT9iFvbyr1W9x6Y0YnfGtEOWjpQ=";
+    hash = "sha256-Z5eo8mSPrhjQEP1bM4+ZrFKy7yagWp+/Qe1Z27F8QiM=";
     stripRoot = false;
   };
 
@@ -65,6 +71,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
           libarchive # bsdtar
           openssh # ssh-keygen
           util-linux # findmnt, blkid, sync
+        ]
+      }
+
+    makeWrapper ${python3}/bin/python3 $out/bin/kexec-boot \
+      --add-flags "$share/kexec-boot.py" \
+      --prefix PATH : ${
+        lib.makeBinPath [
+          kexec-tools
+          systemd
         ]
       }
 
