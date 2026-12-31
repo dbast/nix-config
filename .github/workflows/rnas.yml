@@ -2,17 +2,20 @@ name: "RNAS"
 on:
   pull_request:
     paths:
+      # keep-sorted start
       - .github/workflows/rnas.yml
-      - flake.*
+      - .sops.yaml
       - Makefile
+      - disko/rnas.nix
+      - flake.*
       - machines/base.nix
       - machines/hardware/**
       - machines/rnas.nix
-      - disko/rnas.nix
-      - users/**
+      - pkgs/**
       - secrets/rnas.yaml
-      - .sops.yaml
       - tests/rnas-*
+      - users/**
+      # keep-sorted end
   push:
     branches: [main]
 concurrency:

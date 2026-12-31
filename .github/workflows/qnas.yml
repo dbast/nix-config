@@ -2,18 +2,21 @@ name: "QNAS"
 on:
   pull_request:
     paths:
+      # keep-sorted start
       - .github/workflows/qnas.yml
-      - flake.*
+      - .sops.yaml
       - Makefile
+      - disko/qnas.nix
+      - flake.*
       - machines/base.nix
       - machines/hardware/**
       - machines/qnas.nix
-      - disko/qnas.nix
-      - users/**
-      - secrets/qnas.yaml
+      - pkgs/**
       - secrets/ci.yaml
-      - .sops.yaml
+      - secrets/qnas.yaml
       - tests/qnas-*
+      - users/**
+      # keep-sorted end
   push:
     branches: [main]
 concurrency:
